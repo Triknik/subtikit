@@ -2,9 +2,19 @@
 
 Convierte y ajusta archivos de subtítulos SRT y WebVTT directamente en tu navegador. No se suben archivos ni se necesita una cuenta.
 
-## Usar
+## Probar localmente
 
-Abre `index.html` en un navegador moderno, carga un archivo `.srt` o `.vtt` (o pega el contenido), elige el formato de salida y ajusta el desfase en segundos. Un valor positivo retrasa los subtítulos; uno negativo los adelanta. Después, copia o descarga el resultado.
+Desde esta carpeta inicia un servidor local:
+
+```sh
+python3 -m http.server 8000
+```
+
+Después abre `http://localhost:8000` en un navegador moderno. Carga un archivo `.srt` o `.vtt` (o pega el contenido), elige el formato de salida y ajusta el desfase en segundos. Un valor positivo retrasa los subtítulos; uno negativo los adelanta. Después, copia o descarga el resultado.
+
+## Publicar con GitHub Pages
+
+En el repositorio, ve a **Settings → Pages → Build and deployment** y selecciona **GitHub Actions** como origen. El flujo de trabajo de este repositorio publicará el sitio después del siguiente `push`; la URL será `https://triknik.github.io/subtikit/`.
 
 ## Desarrollo
 
