@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b2d">
+    <meta name="description" content="Convierte y ajusta subtítulos SRT y WebVTT directamente en tu navegador. Tus archivos no se suben a ningún servidor.">
+    <title>SubtiKit — herramienta de subtítulos</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="SubtiKit, inicio">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>SubtiKit</span>
+        </a>
+        <span class="privacy"><span aria-hidden="true">●</span> Tus archivos se quedan en tu dispositivo</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">SUBTÍTULOS, SIN COMPLICACIONES</p>
+        <h1>Prepara tus subtítulos<br>en un par de clics.</h1>
+        <p class="lede">Convierte entre SRT y WebVTT, o sincroniza los tiempos. Gratis, privado y sin instalar nada.</p>
+      </section>
+
+      <section class="workspace" aria-label="Editor de subtítulos">
+        <div class="toolbar">
+          <div class="file-control">
+            <label class="button button-secondary" for="file-input">Abrir archivo</label>
+            <input id="file-input" type="file" accept=".srt,.vtt,text/plain">
+            <span id="file-name" class="file-name">o pega el texto aquí</span>
+          </div>
+          <div class="settings">
+            <label class="setting">
+              <span>Formato de salida</span>
+              <select id="format-select">
+                <option value="srt">SRT</option>
+                <option value="vtt">WebVTT</option>
+              </select>
+            </label>
+            <label class="setting offset-setting">
+              <span>Ajuste (segundos)</span>
+              <input id="offset-input" type="number" step="0.1" value="0" inputmode="decimal" aria-describedby="offset-help">
+            </label>
+          </div>
+        </div>
+
+        <p id="offset-help" class="sr-only">Usa un número positivo para retrasar los subtítulos y uno negativo para adelantarlos.</p>
+
+        <div class="panels">
+          <div class="panel">
+            <div class="panel-heading">
+              <label for="source-input">Subtítulos originales</label>
+              <span id="source-format" class="badge">SRT / VTT</span>
+            </div>
+            <textarea id="source-input" spellcheck="false" aria-label="Texto de subtítulos originales"></textarea>
+          </div>
+          <div class="panel preview-panel">
+            <div class="panel-heading">
+              <span>Vista previa</span>
+              <span id="cue-count" class="badge">0 bloques</span>
+            </div>
+            <div id="preview" class="preview" aria-live="polite">
+              <p class="empty-state">La vista previa aparecerá aquí.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+          <div class="action-buttons">
+            <button id="copy-button" class="button button-secondary" type="button" disabled>Copiar</button>
+            <button id="download-button" class="button button-primary" type="button" disabled>Descargar archivo</button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>Funciona localmente en tu navegador. No se envían archivos.</span>
+        <a href="https://github.com/Triknik/subtikit" target="_blank" rel="noreferrer">Código abierto en GitHub</a>
+      </footer>
+    </main>
+  </body>
+</html>
